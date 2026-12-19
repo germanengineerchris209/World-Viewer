@@ -142,6 +142,7 @@ kommerzielle Weiterverwendung braucht oft eine Erlaubnis.
 | 🚢 Schiffe (echte AIS-Daten) | Demo-Daten | AISStream (kostenlos) |
 | 🚀 Mehr Start-Kontingent | ✅ Launch Library 2 (15/h) | Launch Library 2 API-Token |
 | 📷 Mehr TfL-Kamera-Kontingent | ✅ TfL (Basiskontingent) | TfL App Key |
+| 🗞️ Nachrichten | ✅ GDELT + RSS-Portale | + Finnhub (kostenlos) / Alpha Vantage |
 | KI-Assistent | – | ✅ Anthropic-API-Key |
 
 **🔌 POWER-UP-Panel.** Alle Schlüssel-Dienste aus der Tabelle oben stehen
@@ -475,6 +476,30 @@ Im Chatfenster lässt sich ein Key auch direkt eintragen; er wird dann nur im
   Verifikation); Übersicht in `docs/README.md`
 
 Schnell prüfen, was lokal konfiguriert ist: `npm run doctor`.
+
+## 🗞️ Nachrichten für andere Agenten (MCP)
+
+Die normalisierten Meldungen des News-Layers gibt es auch als MCP-Server,
+damit Claude Desktop, Claude Code oder eigene Agenten darauf zugreifen können:
+
+```bash
+npm start                    # Argus läuft, MCP nutzt dessen Cache
+claude mcp add argus-news -- node /pfad/zu/world-viewer/server/newsMcp.mjs
+```
+
+Claude Desktop (`claude_desktop_config.json`):
+
+```json
+{ "mcpServers": { "argus-news": {
+    "command": "node",
+    "args": ["C:\\pfad\\zu\\world-viewer\\server\\newsMcp.mjs"],
+    "env": { "ARGUS_URL": "http://localhost:8000" } } } }
+```
+
+Tools: `get_latest_news`, `search_news`, `get_news_by_asset`,
+`get_news_by_region`, `get_news_sources_status`. Läuft Argus nicht, ruft der
+MCP-Server die Quellen selbst ab. Details und Schema: DATENQUELLEN.md,
+Abschnitt „Nachrichten“. Tests: `npm test`.
 
 ## 🙏 Herkunft
 

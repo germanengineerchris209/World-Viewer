@@ -11,6 +11,8 @@
   "scripts": {
     "start": "node server/server.mjs",
     "doctor": "node server/doctor.mjs",
+    "test": "node --test",
+    "mcp:news": "node server/newsMcp.mjs",
     "build:volcanoes": "node scripts/build-volcano-fallback.mjs",
     "build:infrastructure-mass": "node scripts/build-infrastructure-mass.mjs"
   },

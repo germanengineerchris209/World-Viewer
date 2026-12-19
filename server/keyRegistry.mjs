@@ -129,6 +129,25 @@ export const KEY_SERVICES = [
         layers: ["traffic"],
         layerImpact: "Ohne diesen Key bleibt die Ebene „Verkehr“ eine reine "
             + "Straßenraster-Simulation ohne echte Geschwindigkeiten."
+    },
+    {
+        id: "finnhub",
+        envVar: "FINNHUB_API_KEY",
+        name: "Finnhub",
+        unlocks: "🗞️ Finanznews pro Ticker im News-Layer",
+        cost: "gratis",
+        signupUrl: "https://finnhub.io/register",
+        layers: ["news"],
+        layerImpact: "Ohne diesen Key zeigt die Ebene „Nachrichten“ nur GDELT- "
+            + "und RSS-Meldungen, aber keine Firmen-News pro Ticker."
+    },
+    {
+        id: "alphavantage",
+        envVar: "ALPHAVANTAGE_API_KEY",
+        name: "Alpha Vantage",
+        unlocks: "🗞️ Finanznews mit Sentiment (25 Abrufe/Tag)",
+        cost: "gratis-kontingent",
+        signupUrl: "https://www.alphavantage.co/support/#api-key"
     }
 ];
 

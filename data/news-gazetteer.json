@@ -1,0 +1,1270 @@
+{
+ "_hinweis": "Ortsverzeichnis für die Geozuordnung von RSS-/Finnhub-Meldungen ohne eigene Koordinaten (server/newsEnrich.mjs). Stadt schlägt Land; Treffer nur an Wortgrenzen, Groß-/Kleinschreibung zählt.",
+ "orte": [
+  {
+   "name": "Deutschland",
+   "typ": "land",
+   "lat": 51.2,
+   "lon": 10.4,
+   "namen": [
+    "Deutschland",
+    "Germany",
+    "German",
+    "deutsche",
+    "deutschen",
+    "Bundesregierung"
+   ]
+  },
+  {
+   "name": "USA",
+   "typ": "land",
+   "lat": 39.8,
+   "lon": -98.6,
+   "namen": [
+    "USA",
+    "US",
+    "Vereinigte Staaten",
+    "United States",
+    "U.S.",
+    "Amerika",
+    "America"
+   ]
+  },
+  {
+   "name": "China",
+   "typ": "land",
+   "lat": 35.0,
+   "lon": 103.0,
+   "namen": [
+    "China",
+    "Chinese",
+    "chinesische",
+    "chinesischen",
+    "Peking",
+    "Beijing"
+   ]
+  },
+  {
+   "name": "Russland",
+   "typ": "land",
+   "lat": 61.5,
+   "lon": 96.0,
+   "namen": [
+    "Russland",
+    "Russia",
+    "Russian",
+    "russische",
+    "russischen",
+    "Kreml",
+    "Kremlin"
+   ]
+  },
+  {
+   "name": "Ukraine",
+   "typ": "land",
+   "lat": 49.0,
+   "lon": 31.4,
+   "namen": [
+    "Ukraine",
+    "ukrainische",
+    "ukrainischen",
+    "Ukrainian"
+   ]
+  },
+  {
+   "name": "Frankreich",
+   "typ": "land",
+   "lat": 46.6,
+   "lon": 2.4,
+   "namen": [
+    "Frankreich",
+    "France",
+    "French",
+    "französische"
+   ]
+  },
+  {
+   "name": "Großbritannien",
+   "typ": "land",
+   "lat": 54.0,
+   "lon": -2.5,
+   "namen": [
+    "Großbritannien",
+    "Britain",
+    "British",
+    "UK",
+    "Vereinigtes Königreich",
+    "United Kingdom",
+    "britische"
+   ]
+  },
+  {
+   "name": "Italien",
+   "typ": "land",
+   "lat": 42.8,
+   "lon": 12.6,
+   "namen": [
+    "Italien",
+    "Italy",
+    "Italian",
+    "italienische"
+   ]
+  },
+  {
+   "name": "Spanien",
+   "typ": "land",
+   "lat": 40.2,
+   "lon": -3.6,
+   "namen": [
+    "Spanien",
+    "Spain",
+    "Spanish"
+   ]
+  },
+  {
+   "name": "Polen",
+   "typ": "land",
+   "lat": 52.1,
+   "lon": 19.4,
+   "namen": [
+    "Polen",
+    "Poland",
+    "Polish"
+   ]
+  },
+  {
+   "name": "Niederlande",
+   "typ": "land",
+   "lat": 52.2,
+   "lon": 5.3,
+   "namen": [
+    "Niederlande",
+    "Netherlands",
+    "Dutch"
+   ]
+  },
+  {
+   "name": "Belgien",
+   "typ": "land",
+   "lat": 50.6,
+   "lon": 4.6,
+   "namen": [
+    "Belgien",
+    "Belgium"
+   ]
+  },
+  {
+   "name": "Österreich",
+   "typ": "land",
+   "lat": 47.6,
+   "lon": 14.1,
+   "namen": [
+    "Österreich",
+    "Austria"
+   ]
+  },
+  {
+   "name": "Schweiz",
+   "typ": "land",
+   "lat": 46.8,
+   "lon": 8.2,
+   "namen": [
+    "Schweiz",
+    "Switzerland",
+    "Swiss"
+   ]
+  },
+  {
+   "name": "Schweden",
+   "typ": "land",
+   "lat": 62.0,
+   "lon": 15.0,
+   "namen": [
+    "Schweden",
+    "Sweden"
+   ]
+  },
+  {
+   "name": "Norwegen",
+   "typ": "land",
+   "lat": 61.0,
+   "lon": 8.5,
+   "namen": [
+    "Norwegen",
+    "Norway"
+   ]
+  },
+  {
+   "name": "Finnland",
+   "typ": "land",
+   "lat": 64.0,
+   "lon": 26.0,
+   "namen": [
+    "Finnland",
+    "Finland"
+   ]
+  },
+  {
+   "name": "Dänemark",
+   "typ": "land",
+   "lat": 56.0,
+   "lon": 10.0,
+   "namen": [
+    "Dänemark",
+    "Denmark"
+   ]
+  },
+  {
+   "name": "Griechenland",
+   "typ": "land",
+   "lat": 39.1,
+   "lon": 22.0,
+   "namen": [
+    "Griechenland",
+    "Greece",
+    "Greek"
+   ]
+  },
+  {
+   "name": "Türkei",
+   "typ": "land",
+   "lat": 39.0,
+   "lon": 35.2,
+   "namen": [
+    "Türkei",
+    "Turkey",
+    "Türkiye",
+    "türkische"
+   ]
+  },
+  {
+   "name": "Ungarn",
+   "typ": "land",
+   "lat": 47.2,
+   "lon": 19.4,
+   "namen": [
+    "Ungarn",
+    "Hungary"
+   ]
+  },
+  {
+   "name": "Tschechien",
+   "typ": "land",
+   "lat": 49.8,
+   "lon": 15.5,
+   "namen": [
+    "Tschechien",
+    "Czech"
+   ]
+  },
+  {
+   "name": "Rumänien",
+   "typ": "land",
+   "lat": 45.9,
+   "lon": 24.9,
+   "namen": [
+    "Rumänien",
+    "Romania"
+   ]
+  },
+  {
+   "name": "Serbien",
+   "typ": "land",
+   "lat": 44.0,
+   "lon": 20.9,
+   "namen": [
+    "Serbien",
+    "Serbia"
+   ]
+  },
+  {
+   "name": "Belarus",
+   "typ": "land",
+   "lat": 53.7,
+   "lon": 27.9,
+   "namen": [
+    "Belarus",
+    "Weißrussland"
+   ]
+  },
+  {
+   "name": "Moldau",
+   "typ": "land",
+   "lat": 47.4,
+   "lon": 28.4,
+   "namen": [
+    "Moldau",
+    "Moldova"
+   ]
+  },
+  {
+   "name": "Georgien",
+   "typ": "land",
+   "lat": 42.3,
+   "lon": 43.4,
+   "namen": [
+    "Georgien"
+   ]
+  },
+  {
+   "name": "Irland",
+   "typ": "land",
+   "lat": 53.2,
+   "lon": -8.2,
+   "namen": [
+    "Irland",
+    "Ireland"
+   ]
+  },
+  {
+   "name": "Portugal",
+   "typ": "land",
+   "lat": 39.6,
+   "lon": -8.0,
+   "namen": [
+    "Portugal"
+   ]
+  },
+  {
+   "name": "Israel",
+   "typ": "land",
+   "lat": 31.4,
+   "lon": 35.0,
+   "namen": [
+    "Israel",
+    "israelische",
+    "Israeli"
+   ]
+  },
+  {
+   "name": "Gaza",
+   "typ": "land",
+   "lat": 31.4,
+   "lon": 34.4,
+   "namen": [
+    "Gaza",
+    "Gazastreifen"
+   ]
+  },
+  {
+   "name": "Libanon",
+   "typ": "land",
+   "lat": 33.9,
+   "lon": 35.9,
+   "namen": [
+    "Libanon",
+    "Lebanon",
+    "Hisbollah",
+    "Hezbollah"
+   ]
+  },
+  {
+   "name": "Syrien",
+   "typ": "land",
+   "lat": 35.0,
+   "lon": 38.5,
+   "namen": [
+    "Syrien",
+    "Syria"
+   ]
+  },
+  {
+   "name": "Irak",
+   "typ": "land",
+   "lat": 33.2,
+   "lon": 43.7,
+   "namen": [
+    "Irak",
+    "Iraq"
+   ]
+  },
+  {
+   "name": "Iran",
+   "typ": "land",
+   "lat": 32.4,
+   "lon": 53.7,
+   "namen": [
+    "Iran",
+    "iranische",
+    "Iranian",
+    "Teheran",
+    "Tehran"
+   ]
+  },
+  {
+   "name": "Saudi-Arabien",
+   "typ": "land",
+   "lat": 23.9,
+   "lon": 45.1,
+   "namen": [
+    "Saudi-Arabien",
+    "Saudi Arabia",
+    "Saudi"
+   ]
+  },
+  {
+   "name": "Vereinigte Arabische Emirate",
+   "typ": "land",
+   "lat": 23.4,
+   "lon": 53.8,
+   "namen": [
+    "Emirate",
+    "UAE",
+    "Dubai",
+    "Abu Dhabi"
+   ]
+  },
+  {
+   "name": "Katar",
+   "typ": "land",
+   "lat": 25.3,
+   "lon": 51.2,
+   "namen": [
+    "Katar",
+    "Qatar"
+   ]
+  },
+  {
+   "name": "Jemen",
+   "typ": "land",
+   "lat": 15.6,
+   "lon": 48.0,
+   "namen": [
+    "Jemen",
+    "Yemen",
+    "Huthi",
+    "Houthi"
+   ]
+  },
+  {
+   "name": "Ägypten",
+   "typ": "land",
+   "lat": 26.8,
+   "lon": 30.8,
+   "namen": [
+    "Ägypten",
+    "Egypt"
+   ]
+  },
+  {
+   "name": "Libyen",
+   "typ": "land",
+   "lat": 26.3,
+   "lon": 17.2,
+   "namen": [
+    "Libyen",
+    "Libya"
+   ]
+  },
+  {
+   "name": "Sudan",
+   "typ": "land",
+   "lat": 12.9,
+   "lon": 30.2,
+   "namen": [
+    "Sudan"
+   ]
+  },
+  {
+   "name": "Äthiopien",
+   "typ": "land",
+   "lat": 9.1,
+   "lon": 40.5,
+   "namen": [
+    "Äthiopien",
+    "Ethiopia"
+   ]
+  },
+  {
+   "name": "Kenia",
+   "typ": "land",
+   "lat": 0.0,
+   "lon": 37.9,
+   "namen": [
+    "Kenia",
+    "Kenya"
+   ]
+  },
+  {
+   "name": "Nigeria",
+   "typ": "land",
+   "lat": 9.1,
+   "lon": 8.7,
+   "namen": [
+    "Nigeria"
+   ]
+  },
+  {
+   "name": "Südafrika",
+   "typ": "land",
+   "lat": -30.6,
+   "lon": 22.9,
+   "namen": [
+    "Südafrika",
+    "South Africa"
+   ]
+  },
+  {
+   "name": "Kongo",
+   "typ": "land",
+   "lat": -2.9,
+   "lon": 23.7,
+   "namen": [
+    "Kongo",
+    "Congo"
+   ]
+  },
+  {
+   "name": "Mali",
+   "typ": "land",
+   "lat": 17.6,
+   "lon": -4.0,
+   "namen": [
+    "Mali"
+   ]
+  },
+  {
+   "name": "Marokko",
+   "typ": "land",
+   "lat": 31.8,
+   "lon": -7.1,
+   "namen": [
+    "Marokko",
+    "Morocco"
+   ]
+  },
+  {
+   "name": "Indien",
+   "typ": "land",
+   "lat": 21.0,
+   "lon": 78.0,
+   "namen": [
+    "Indien",
+    "India",
+    "Indian",
+    "indische"
+   ]
+  },
+  {
+   "name": "Pakistan",
+   "typ": "land",
+   "lat": 30.4,
+   "lon": 69.3,
+   "namen": [
+    "Pakistan"
+   ]
+  },
+  {
+   "name": "Afghanistan",
+   "typ": "land",
+   "lat": 33.9,
+   "lon": 67.7,
+   "namen": [
+    "Afghanistan",
+    "Taliban"
+   ]
+  },
+  {
+   "name": "Bangladesch",
+   "typ": "land",
+   "lat": 23.7,
+   "lon": 90.4,
+   "namen": [
+    "Bangladesch",
+    "Bangladesh"
+   ]
+  },
+  {
+   "name": "Japan",
+   "typ": "land",
+   "lat": 36.2,
+   "lon": 138.3,
+   "namen": [
+    "Japan",
+    "japanische",
+    "Japanese"
+   ]
+  },
+  {
+   "name": "Südkorea",
+   "typ": "land",
+   "lat": 36.5,
+   "lon": 127.8,
+   "namen": [
+    "Südkorea",
+    "South Korea",
+    "Seoul"
+   ]
+  },
+  {
+   "name": "Nordkorea",
+   "typ": "land",
+   "lat": 40.3,
+   "lon": 127.5,
+   "namen": [
+    "Nordkorea",
+    "North Korea",
+    "Pjöngjang",
+    "Pyongyang"
+   ]
+  },
+  {
+   "name": "Taiwan",
+   "typ": "land",
+   "lat": 23.7,
+   "lon": 121.0,
+   "namen": [
+    "Taiwan"
+   ]
+  },
+  {
+   "name": "Vietnam",
+   "typ": "land",
+   "lat": 14.1,
+   "lon": 108.3,
+   "namen": [
+    "Vietnam"
+   ]
+  },
+  {
+   "name": "Thailand",
+   "typ": "land",
+   "lat": 15.9,
+   "lon": 100.9,
+   "namen": [
+    "Thailand"
+   ]
+  },
+  {
+   "name": "Indonesien",
+   "typ": "land",
+   "lat": -0.8,
+   "lon": 113.9,
+   "namen": [
+    "Indonesien",
+    "Indonesia"
+   ]
+  },
+  {
+   "name": "Philippinen",
+   "typ": "land",
+   "lat": 12.9,
+   "lon": 121.8,
+   "namen": [
+    "Philippinen",
+    "Philippines"
+   ]
+  },
+  {
+   "name": "Malaysia",
+   "typ": "land",
+   "lat": 4.2,
+   "lon": 102.0,
+   "namen": [
+    "Malaysia"
+   ]
+  },
+  {
+   "name": "Myanmar",
+   "typ": "land",
+   "lat": 21.9,
+   "lon": 95.9,
+   "namen": [
+    "Myanmar"
+   ]
+  },
+  {
+   "name": "Australien",
+   "typ": "land",
+   "lat": -25.3,
+   "lon": 133.8,
+   "namen": [
+    "Australien",
+    "Australia"
+   ]
+  },
+  {
+   "name": "Neuseeland",
+   "typ": "land",
+   "lat": -40.9,
+   "lon": 174.9,
+   "namen": [
+    "Neuseeland",
+    "New Zealand"
+   ]
+  },
+  {
+   "name": "Kanada",
+   "typ": "land",
+   "lat": 56.1,
+   "lon": -106.3,
+   "namen": [
+    "Kanada",
+    "Canada",
+    "Canadian"
+   ]
+  },
+  {
+   "name": "Mexiko",
+   "typ": "land",
+   "lat": 23.6,
+   "lon": -102.6,
+   "namen": [
+    "Mexiko",
+    "Mexico",
+    "Mexican"
+   ]
+  },
+  {
+   "name": "Brasilien",
+   "typ": "land",
+   "lat": -14.2,
+   "lon": -51.9,
+   "namen": [
+    "Brasilien",
+    "Brazil"
+   ]
+  },
+  {
+   "name": "Argentinien",
+   "typ": "land",
+   "lat": -38.4,
+   "lon": -63.6,
+   "namen": [
+    "Argentinien",
+    "Argentina"
+   ]
+  },
+  {
+   "name": "Chile",
+   "typ": "land",
+   "lat": -35.7,
+   "lon": -71.5,
+   "namen": [
+    "Chile"
+   ]
+  },
+  {
+   "name": "Kolumbien",
+   "typ": "land",
+   "lat": 4.6,
+   "lon": -74.3,
+   "namen": [
+    "Kolumbien",
+    "Colombia"
+   ]
+  },
+  {
+   "name": "Venezuela",
+   "typ": "land",
+   "lat": 6.4,
+   "lon": -66.6,
+   "namen": [
+    "Venezuela"
+   ]
+  },
+  {
+   "name": "Peru",
+   "typ": "land",
+   "lat": -9.2,
+   "lon": -75.0,
+   "namen": [
+    "Peru"
+   ]
+  },
+  {
+   "name": "Kuba",
+   "typ": "land",
+   "lat": 21.5,
+   "lon": -77.8,
+   "namen": [
+    "Kuba",
+    "Cuba"
+   ]
+  },
+  {
+   "name": "Haiti",
+   "typ": "land",
+   "lat": 19.0,
+   "lon": -72.3,
+   "namen": [
+    "Haiti"
+   ]
+  },
+  {
+   "name": "Grönland",
+   "typ": "land",
+   "lat": 71.7,
+   "lon": -42.6,
+   "namen": [
+    "Grönland",
+    "Greenland"
+   ]
+  },
+  {
+   "name": "Kasachstan",
+   "typ": "land",
+   "lat": 48.0,
+   "lon": 66.9,
+   "namen": [
+    "Kasachstan",
+    "Kazakhstan"
+   ]
+  },
+  {
+   "name": "Armenien",
+   "typ": "land",
+   "lat": 40.1,
+   "lon": 45.0,
+   "namen": [
+    "Armenien",
+    "Armenia"
+   ]
+  },
+  {
+   "name": "Aserbaidschan",
+   "typ": "land",
+   "lat": 40.1,
+   "lon": 47.6,
+   "namen": [
+    "Aserbaidschan",
+    "Azerbaijan"
+   ]
+  },
+  {
+   "name": "Europäische Union",
+   "typ": "land",
+   "lat": 50.85,
+   "lon": 4.35,
+   "namen": [
+    "EU",
+    "Europäische Union",
+    "European Union",
+    "EU-Kommission",
+    "Brüssel",
+    "Brussels"
+   ]
+  },
+  {
+   "name": "Berlin",
+   "typ": "stadt",
+   "lat": 52.52,
+   "lon": 13.4,
+   "namen": [
+    "Berlin",
+    "Bundestag",
+    "Kanzleramt"
+   ]
+  },
+  {
+   "name": "Frankfurt",
+   "typ": "stadt",
+   "lat": 50.11,
+   "lon": 8.68,
+   "namen": [
+    "Frankfurt",
+    "EZB",
+    "ECB",
+    "Bundesbank"
+   ]
+  },
+  {
+   "name": "München",
+   "typ": "stadt",
+   "lat": 48.14,
+   "lon": 11.58,
+   "namen": [
+    "München",
+    "Munich"
+   ]
+  },
+  {
+   "name": "Hamburg",
+   "typ": "stadt",
+   "lat": 53.55,
+   "lon": 9.99,
+   "namen": [
+    "Hamburg"
+   ]
+  },
+  {
+   "name": "Köln",
+   "typ": "stadt",
+   "lat": 50.94,
+   "lon": 6.96,
+   "namen": [
+    "Köln",
+    "Cologne"
+   ]
+  },
+  {
+   "name": "Stuttgart",
+   "typ": "stadt",
+   "lat": 48.78,
+   "lon": 9.18,
+   "namen": [
+    "Stuttgart"
+   ]
+  },
+  {
+   "name": "Düsseldorf",
+   "typ": "stadt",
+   "lat": 51.23,
+   "lon": 6.78,
+   "namen": [
+    "Düsseldorf"
+   ]
+  },
+  {
+   "name": "Leipzig",
+   "typ": "stadt",
+   "lat": 51.34,
+   "lon": 12.37,
+   "namen": [
+    "Leipzig"
+   ]
+  },
+  {
+   "name": "Dresden",
+   "typ": "stadt",
+   "lat": 51.05,
+   "lon": 13.74,
+   "namen": [
+    "Dresden"
+   ]
+  },
+  {
+   "name": "Wien",
+   "typ": "stadt",
+   "lat": 48.21,
+   "lon": 16.37,
+   "namen": [
+    "Wien",
+    "Vienna"
+   ]
+  },
+  {
+   "name": "Zürich",
+   "typ": "stadt",
+   "lat": 47.37,
+   "lon": 8.54,
+   "namen": [
+    "Zürich",
+    "Zurich"
+   ]
+  },
+  {
+   "name": "Paris",
+   "typ": "stadt",
+   "lat": 48.86,
+   "lon": 2.35,
+   "namen": [
+    "Paris"
+   ]
+  },
+  {
+   "name": "London",
+   "typ": "stadt",
+   "lat": 51.51,
+   "lon": -0.13,
+   "namen": [
+    "London"
+   ]
+  },
+  {
+   "name": "Madrid",
+   "typ": "stadt",
+   "lat": 40.42,
+   "lon": -3.7,
+   "namen": [
+    "Madrid"
+   ]
+  },
+  {
+   "name": "Rom",
+   "typ": "stadt",
+   "lat": 41.9,
+   "lon": 12.5,
+   "namen": [
+    "Rom",
+    "Rome"
+   ]
+  },
+  {
+   "name": "Mailand",
+   "typ": "stadt",
+   "lat": 45.46,
+   "lon": 9.19,
+   "namen": [
+    "Mailand",
+    "Milan"
+   ]
+  },
+  {
+   "name": "Amsterdam",
+   "typ": "stadt",
+   "lat": 52.37,
+   "lon": 4.9,
+   "namen": [
+    "Amsterdam"
+   ]
+  },
+  {
+   "name": "Warschau",
+   "typ": "stadt",
+   "lat": 52.23,
+   "lon": 21.01,
+   "namen": [
+    "Warschau",
+    "Warsaw"
+   ]
+  },
+  {
+   "name": "Kiew",
+   "typ": "stadt",
+   "lat": 50.45,
+   "lon": 30.52,
+   "namen": [
+    "Kiew",
+    "Kyiv",
+    "Kiev"
+   ]
+  },
+  {
+   "name": "Moskau",
+   "typ": "stadt",
+   "lat": 55.76,
+   "lon": 37.62,
+   "namen": [
+    "Moskau",
+    "Moscow"
+   ]
+  },
+  {
+   "name": "Istanbul",
+   "typ": "stadt",
+   "lat": 41.01,
+   "lon": 28.98,
+   "namen": [
+    "Istanbul"
+   ]
+  },
+  {
+   "name": "Jerusalem",
+   "typ": "stadt",
+   "lat": 31.77,
+   "lon": 35.21,
+   "namen": [
+    "Jerusalem"
+   ]
+  },
+  {
+   "name": "Tel Aviv",
+   "typ": "stadt",
+   "lat": 32.09,
+   "lon": 34.78,
+   "namen": [
+    "Tel Aviv"
+   ]
+  },
+  {
+   "name": "Washington",
+   "typ": "stadt",
+   "lat": 38.9,
+   "lon": -77.04,
+   "namen": [
+    "Washington",
+    "Weißes Haus",
+    "White House",
+    "Pentagon",
+    "Fed",
+    "Federal Reserve",
+    "Kongress",
+    "Congress"
+   ]
+  },
+  {
+   "name": "New York",
+   "typ": "stadt",
+   "lat": 40.71,
+   "lon": -74.01,
+   "namen": [
+    "New York",
+    "Wall Street",
+    "NYSE"
+   ]
+  },
+  {
+   "name": "San Francisco",
+   "typ": "stadt",
+   "lat": 37.77,
+   "lon": -122.42,
+   "namen": [
+    "San Francisco",
+    "Silicon Valley"
+   ]
+  },
+  {
+   "name": "Los Angeles",
+   "typ": "stadt",
+   "lat": 34.05,
+   "lon": -118.24,
+   "namen": [
+    "Los Angeles"
+   ]
+  },
+  {
+   "name": "Chicago",
+   "typ": "stadt",
+   "lat": 41.88,
+   "lon": -87.63,
+   "namen": [
+    "Chicago"
+   ]
+  },
+  {
+   "name": "Toronto",
+   "typ": "stadt",
+   "lat": 43.65,
+   "lon": -79.38,
+   "namen": [
+    "Toronto"
+   ]
+  },
+  {
+   "name": "Tokio",
+   "typ": "stadt",
+   "lat": 35.68,
+   "lon": 139.69,
+   "namen": [
+    "Tokio",
+    "Tokyo"
+   ]
+  },
+  {
+   "name": "Shanghai",
+   "typ": "stadt",
+   "lat": 31.23,
+   "lon": 121.47,
+   "namen": [
+    "Shanghai"
+   ]
+  },
+  {
+   "name": "Hongkong",
+   "typ": "stadt",
+   "lat": 22.32,
+   "lon": 114.17,
+   "namen": [
+    "Hongkong",
+    "Hong Kong"
+   ]
+  },
+  {
+   "name": "Singapur",
+   "typ": "stadt",
+   "lat": 1.35,
+   "lon": 103.82,
+   "namen": [
+    "Singapur",
+    "Singapore"
+   ]
+  },
+  {
+   "name": "Mumbai",
+   "typ": "stadt",
+   "lat": 19.08,
+   "lon": 72.88,
+   "namen": [
+    "Mumbai"
+   ]
+  },
+  {
+   "name": "Neu-Delhi",
+   "typ": "stadt",
+   "lat": 28.61,
+   "lon": 77.21,
+   "namen": [
+    "Neu-Delhi",
+    "New Delhi",
+    "Delhi"
+   ]
+  },
+  {
+   "name": "Sydney",
+   "typ": "stadt",
+   "lat": -33.87,
+   "lon": 151.21,
+   "namen": [
+    "Sydney"
+   ]
+  },
+  {
+   "name": "São Paulo",
+   "typ": "stadt",
+   "lat": -23.55,
+   "lon": -46.63,
+   "namen": [
+    "São Paulo",
+    "Sao Paulo"
+   ]
+  },
+  {
+   "name": "Kairo",
+   "typ": "stadt",
+   "lat": 30.04,
+   "lon": 31.24,
+   "namen": [
+    "Kairo",
+    "Cairo"
+   ]
+  },
+  {
+   "name": "Lagos",
+   "typ": "stadt",
+   "lat": 6.52,
+   "lon": 3.38,
+   "namen": [
+    "Lagos"
+   ]
+  },
+  {
+   "name": "Johannesburg",
+   "typ": "stadt",
+   "lat": -26.2,
+   "lon": 28.05,
+   "namen": [
+    "Johannesburg"
+   ]
+  },
+  {
+   "name": "Riad",
+   "typ": "stadt",
+   "lat": 24.71,
+   "lon": 46.68,
+   "namen": [
+    "Riad",
+    "Riyadh"
+   ]
+  },
+  {
+   "name": "Davos",
+   "typ": "stadt",
+   "lat": 46.8,
+   "lon": 9.84,
+   "namen": [
+    "Davos"
+   ]
+  },
+  {
+   "name": "Taipeh",
+   "typ": "stadt",
+   "lat": 25.03,
+   "lon": 121.57,
+   "namen": [
+    "Taipeh",
+    "Taipei"
+   ]
+  }
+ ]
+}

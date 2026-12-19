@@ -40,6 +40,7 @@ const CATEGORY_BY_LAYER_ID = {
     fires: "events",
     launches: "events",
     events: "events",
+    news: "events",
     asteroids: "events",
     comets: "events",
     tsunamiAlerts: "events",

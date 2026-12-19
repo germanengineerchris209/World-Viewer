@@ -332,6 +332,17 @@ window.WORLD_VIEWER_CONFIG = {
         maxEvents: 800
     },
 
+    news: {
+        // Nachrichten-Layer: GDELT + RSS-Portale (+ Finnhub/Alpha Vantage mit
+        // Key in .env). Der Server cacht je Quelle 10–15 Min., öfter als alle
+        // 5 Min. nachzufragen bringt deshalb nichts.
+        apiUrl: "/api/news",
+        statusUrl: "/api/news/status",
+        refreshSeconds: 300,
+        maxHours: 168,          // so weit zurück lädt der Browser
+        maxItems: 1000
+    },
+
     // Zeitleisten-Replay: dieselben Quellen wie oben, nur über die
     // "history"-Endpunkte (7-/30-Tage-Feeds statt nur "aktuell")
     history: {
