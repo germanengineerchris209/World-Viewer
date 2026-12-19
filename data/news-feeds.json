@@ -1,0 +1,15 @@
+{
+  "_hinweis": "RSS-/Atom-Feeds für den News-Layer (server/newsAggregator.mjs). Argus übernimmt nur Titel, kurzen Anriss und Link, nie den Volltext. Eigene Liste per NEWS_RSS_FEEDS in .env möglich (siehe .env.example).",
+  "feeds": [
+    { "id": "tagesschau",          "name": "tagesschau.de",          "url": "https://www.tagesschau.de/xml/rss2/",                          "sprache": "de" },
+    { "id": "tagesschau-wirtschaft","name": "tagesschau.de Wirtschaft","url": "https://www.tagesschau.de/wirtschaft/index~rss2.xml",        "sprache": "de", "themen": ["wirtschaft"] },
+    { "id": "dw-de",               "name": "Deutsche Welle",         "url": "https://rss.dw.com/rdf/rss-de-all",                            "sprache": "de" },
+    { "id": "dw-en",               "name": "DW English",             "url": "https://rss.dw.com/rdf/rss-en-all",                            "sprache": "en" },
+    { "id": "bbc-world",           "name": "BBC World",              "url": "https://feeds.bbci.co.uk/news/world/rss.xml",                  "sprache": "en" },
+    { "id": "bbc-business",        "name": "BBC Business",           "url": "https://feeds.bbci.co.uk/news/business/rss.xml",               "sprache": "en", "themen": ["wirtschaft"] },
+    { "id": "handelsblatt",        "name": "Handelsblatt",           "url": "https://www.handelsblatt.com/contentexport/feed/schlagzeilen", "sprache": "de", "themen": ["wirtschaft"] },
+    { "id": "handelsblatt-finanzen","name": "Handelsblatt Finanzen", "url": "https://www.handelsblatt.com/contentexport/feed/finanzen",     "sprache": "de", "themen": ["maerkte"] },
+    { "id": "cnbc",                "name": "CNBC Top News",          "url": "https://www.cnbc.com/id/100003114/device/rss/rss.html",        "sprache": "en", "themen": ["wirtschaft"] },
+    { "id": "marketwatch",         "name": "MarketWatch",            "url": "https://feeds.content.dowjones.io/public/rss/mw_topstories",   "sprache": "en", "themen": ["maerkte"] }
+  ]
+}

@@ -79,7 +79,7 @@ zivil, einmal militärisch mit eigener Farbe und eigenem Feed.
 | 📻 Radiosender | `radio` | Radio Browser API (bis 300) | Audioplayer im Detailpanel statt Bild |
 | ⛽ Kraftstoffreserven | `fuelReserves` | `data/fuel-reserves.json` (20) | statisch, Füllstände im Detailpanel |
 
-**🚨 Ereignisse (8)**
+**🚨 Ereignisse (9)**
 
 | Layer | `id` | Quelle | Darstellung |
 |---|---|---|---|
@@ -88,6 +88,7 @@ zivil, einmal militärisch mit eigener Farbe und eigenem Feed.
 | 🔥 Brände | `fires` | `/api/fires` (NASA FIRMS, 24 h) | Farbe und Größe nach Strahlungsleistung |
 | 🚀 Raketenstarts | `launches` | `/api/launches` (Launch Library 2) | Farbe nach Betreiber, mit Launch-Replay |
 | 📢 Ereignisse | `events` | `/api/events` (GDELT) | globale Nachrichtenlage, Symbol je Thema |
+| 🗞️ Nachrichten | `news` | `/api/news` (GDELT, RSS, optional Finnhub/Alpha Vantage) | Einzelmeldungen, Farbe nach Sentiment, Cluster; Filter und Liste in der Sidebar, MCP-Server `server/newsMcp.mjs` |
 | ☄️ Asteroiden | `asteroids` | `/api/asteroids` (NASA NeoWs) | Erdnahe Objekte mit Vorbeiflugdaten |
 | 🌠 Kometen | `comets` | `/api/comets` (JPL SSD) | Bahnen aus Orbitelementen |
 | 🌊 Tsunami-Warnungen | `tsunamiAlerts` | `/api/tsunami` (NOAA PTWC/NTWC) | aktive Warnungen, keyless |

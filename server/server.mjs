@@ -33,6 +33,9 @@
  *      /api/traffic/status    Tageskontingent des Verkehrs-Layers
  *      /api/radiation         Strahlungsmessnetz weltweit (Safecast, kein Key, WEB-154)
  *      /api/tsunami            Tsunami-Warnungen (NOAA/NWS PTWC+NTWC, Atom-Feeds)
+ *      /api/news              Nachrichten aus GDELT, RSS, Finnhub, Alpha Vantage,
+ *                              einheitlich normalisiert (server/newsAggregator.mjs)
+ *      /api/news/status       Zustand der einzelnen News-Quellen
  *   6. /api/ships    – echte Schiffspositionen (AIS) über AISStream.io,
  *      per dauerhafter Server-WebSocket-Verbindung mit Wachhund
  *      (server/aisStream.mjs) empfangen und zwischengespeichert
@@ -84,6 +87,7 @@ import {
 import { handleDeepSpace } from "./deepSpace.mjs";
 import { startAisStream, getShips, getAisStatus } from "./aisStream.mjs";
 import { getKeyStatuses } from "./keyRegistry.mjs";
+import { handleNews, handleNewsStatus } from "./newsAggregator.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -661,6 +665,15 @@ export function createServer() {
                 if (req.method !== "GET") return res.writeHead(405).end();
                 return handleTsunamiAlerts(res);
 
+            case "/api/news":
+                // News-Layer: GDELT + RSS (+ Finnhub/Alpha Vantage mit Key).
+                // Auch Grundlage für den MCP-Server server/newsMcp.mjs.
+                if (req.method !== "GET") return res.writeHead(405).end();
+                return handleNews(res, searchParams);
+
+            case "/api/news/status":
+                return handleNewsStatus(res);
+
             case "/api/sources":
                 // Welche Zusatzquellen sind einsatzbereit?
                 return sendJson(res, 200, {
@@ -682,6 +695,8 @@ export function createServer() {
                     mapillary: mapillaryAvailable(),
                     traffic: !!process.env.TOMTOM_API_KEY,
                     radiation: true,
+                    news: true,
+                    newsFinnhub: !!process.env.FINNHUB_API_KEY,
                     tleGroups: TLE_GROUPS
                 });
 
@@ -753,6 +768,8 @@ if (isMain) {
             + "     Kostenlos: https://firms.modaps.eosdis.nasa.gov/api/map_key/");
         console.log("  📹 Verkehrskameras (TfL, Caltrans, Austin): bereit");
         console.log("  📰 Ereignisse (GDELT GEO 2.0): bereit");
+        console.log(`  🗞️  Nachrichten (GDELT + RSS${process.env.FINNHUB_API_KEY ? " + Finnhub" : ""}`
+            + `${process.env.ALPHAVANTAGE_API_KEY ? " + Alpha Vantage" : ""}): bereit, Abruf erst bei Bedarf`);
         console.log("  🚗 Verkehr (Simulation auf Straßenraster): bereit, kein Schlüssel nötig");
         console.log(process.env.TOMTOM_API_KEY
             ? "  🚦 Verkehrsfluss (TomTom): Key erkannt"

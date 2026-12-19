@@ -50,7 +50,7 @@ export const LINK_TYPE_ICONS = {
     launch: "🚀", asteroid: "☄️", fire: "🔥", radio: "📻", cable: "🔌", aqi: "🌫️", volcano: "🗻",
     fuelReserve: "⛽", weather: "🌦️", cyclone: "🌀", event: "📰", comet: "🌠",
     worldweather: "🌡️", transit: "🚌", alpr: "🪪", vehicle: "🚗", radiation: "☢️",
-    bikeshare: "🚲", tsunamiAlert: "🌊"
+    bikeshare: "🚲", tsunamiAlert: "🌊", news: "🗞️"
 };
 
 /** Formatierungs-Helfer */
@@ -714,6 +714,41 @@ const DETAIL_SCHEMAS = {
             return `<div class="detail-field wide"><label>Quelle</label>
                  <span><a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener"
                     style="color:#38bdf8">${label} ↗</a></span></div>`;
+        }
+    },
+    news: {
+        badge: "Nachricht",
+        title: (o) => o.name,
+        fields: (o) => {
+            const m = o.metadata;
+            const rows = [
+                ["Quelle", F.text(m.quelle)],
+                ["Zeit", m.zeitpunkt
+                    ? new Date(m.zeitpunkt).toLocaleString("de-DE") + (m.zeitpunktGeschaetzt ? " (ca.)" : "") : "–", true],
+                ["Ort", F.text(m.ort?.name)],
+                ["Sprache", F.text(m.sprache)],
+                ["Sentiment", m.sentiment
+                    ? `${m.sentiment.label} (${m.sentiment.wert > 0 ? "+" : ""}${m.sentiment.wert})` : "–"]
+            ];
+            if (m.themen?.length) rows.push(["Themen", m.themen.join(", "), true]);
+            if (m.assets?.length) rows.push(["Assets", m.assets.join(", "), true]);
+            if (m.anriss) rows.push(["Anriss", F.text(m.anriss), true]);
+            if (m.weitereQuellen?.length) rows.push(["Auch bei", m.weitereQuellen.join(", "), true]);
+            // Werte landen per innerHTML im Panel und stammen von fremden
+            // Nachrichtenseiten – deshalb hier vollständig escapen.
+            return rows.map(([label, value, wide]) => [label, escapeHtml(value), wide]);
+        },
+        extraHtml: (o) => {
+            // Fremde Nachrichtenseiten: escapen und nur http(s) zulassen
+            let safeUrl = "";
+            try {
+                const parsed = new URL(o.metadata.url);
+                if (parsed.protocol === "http:" || parsed.protocol === "https:") safeUrl = parsed.href;
+            } catch { /* keine/ungültige URL */ }
+            if (!safeUrl) return "";
+            return `<div class="detail-field wide"><label>Artikel</label>
+                 <span><a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer"
+                    style="color:#38bdf8">${escapeHtml(o.metadata.domain || "Originalartikel öffnen")} ↗</a></span></div>`;
         }
     },
     cyclone: {

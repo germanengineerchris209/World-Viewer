@@ -66,6 +66,8 @@ import { WorldWeatherLayer } from "./layers/WorldWeatherLayer.js";
 import { HeatmapLayer } from "./layers/HeatmapLayer.js";
 import { FuelReserveLayer } from "./layers/FuelReserveLayer.js";
 import { EventLayer } from "./layers/EventLayer.js";
+import { NewsLayer } from "./layers/NewsLayer.js";
+import { NewsPanel } from "./newsPanel.js";
 import { SpaceWeatherLayer } from "./layers/SpaceWeatherLayer.js";
 import { TransitLayer } from "./layers/TransitLayer.js";
 import { BikeShareLayer } from "./layers/BikeShareLayer.js";
@@ -125,6 +127,8 @@ async function main() {
     layerManager.register(new WorldWeatherLayer(worldViewer));
     layerManager.register(new FuelReserveLayer(worldViewer));
     layerManager.register(new EventLayer(worldViewer));
+    const newsLayer = new NewsLayer(worldViewer);
+    layerManager.register(newsLayer);
     layerManager.register(new HeatmapLayer(worldViewer, layerManager));
     const spaceWeatherLayer = new SpaceWeatherLayer(worldViewer);
     layerManager.register(spaceWeatherLayer);
@@ -175,6 +179,7 @@ async function main() {
     const anomalyAlerts = new AnomalyAlerts(layerManager);
 
     new WatchlistPanel(watchlist, worldViewer, ui, anomalyAlerts);
+    new NewsPanel(newsLayer, ui);
 
     /* Kontakte-Liste: alle Objekte aktiver Layer im Radius um das
        Kamerazentrum, nach Entfernung sortiert (WEB-91). Klick auf eine

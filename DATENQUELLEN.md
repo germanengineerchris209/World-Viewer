@@ -88,6 +88,7 @@ Nach dem Start meldet der Server, was er gefunden hat:
 | 🌫️ Luftqualität (AQI) | Open-Meteo Air Quality API | Großstädte, handkuratiert |
 | ⛽ Kraftstoffreserven | modelliert nach IEA-Bevorratungsregeln / nationalen Mindestbevorratungsgesetzen | 20 größte Volkswirtschaften, statische Modellwerte, keine Live-Meldung |
 | 📰 Ereignisse | GDELT Project GEO 2.0 API | geokodierte Weltnachrichten, Aktualisierung alle 15 Min. |
+| 🗞️ Nachrichten | GDELT DOC + GEO 2.0, RSS (tagesschau, DW, BBC, Handelsblatt, CNBC, MarketWatch) | einzelne Meldungen mit Ort, Themen, Assets, Sentiment; nur Titel, Anriss und Link, kein Volltext; auch per MCP-Server (siehe Abschnitt „Nachrichten“ unten) |
 | 🚌 ÖPNV (Busse/Bahnen/Fähren) | GTFS-Realtime: MBTA (Boston), OVapi (Niederlande) | Protobuf, serverseitig dekodiert; nur diese zwei Regionen abgedeckt |
 | 🚲 Leihräder/E-Scooter (GBFS) | 9 Bikeshare-Systeme (nextbike Berlin/Köln/München, Citi Bike, Divvy, Capital Bikeshare, Bike Share Toronto, Bicing, BiciMAD) | handkuratiert, nur je Stadt auf offenes CORS geprüfte Systeme |
 | ☁️ GOES-Wolken (Infrarot) | NASA GIBS (WMTS) | geostationär, deckt nur Amerika/Pazifik/Atlantik ab; CORS-frei, direkter Browser-Zugriff |
@@ -110,6 +111,8 @@ Nach dem Start meldet der Server, was er gefunden hat:
 | 📷 Mehr TfL-Kontingent | TfL Open Data | <https://api-portal.tfl.gov.uk> |
 | 📸 Street-Level-Fotos (Abdeckung + Bildkegel) | Mapillary | <https://www.mapillary.com/dashboard/developers> → "Register application" |
 | 🚦 Echte Verkehrsfluss-Geschwindigkeiten | TomTom Traffic | <https://developer.tomtom.com> → 2.500 Abrufe/Tag gratis |
+| 🗞️ Finanznews pro Ticker | Finnhub (Free) | <https://finnhub.io/register> |
+| 🗞️ Finanznews mit Sentiment | Alpha Vantage (25 Abrufe/Tag) | <https://www.alphavantage.co/support/#api-key> |
 
 ### 🔴 Kostenpflichtig, rein optional
 
@@ -711,6 +714,61 @@ cacht, knapp unter GDELTs eigenem 15-Minuten-Update-Takt.
 > oder 404, blendet der Layer sich sauber aus (letzter guter Stand bzw.
 > leer) statt die App zu stören – siehe `server/dataProxies.mjs`,
 > `handleEvents()`.
+
+### 🗞️ Nachrichten (News-Layer und MCP-Server)
+
+Ergänzt die Ereignis-Lage um **einzelne Meldungen** aus Nachrichtenportalen
+und Finanzquellen. Alles läuft über `server/newsAggregator.mjs` und den
+Endpunkt `/api/news`; der Browser-Layer (`js/layers/NewsLayer.js`) und der
+MCP-Server (`server/newsMcp.mjs`) lesen beide dort.
+
+| Quelle | Kosten / Limit | Schlüssel | Abruf durch Argus |
+|---|---|---|---|
+| GDELT DOC 2.0 (Artikelliste) | frei, ca. 1 Anfrage / 5 s | – | 3 Suchen alle 15 Min., nacheinander |
+| GDELT GEO 2.0 (Artikel mit Ort) | frei | – | 2 Suchen alle 15 Min. |
+| RSS-Feeds aus `data/news-feeds.json` | frei | – | alle 10 Min. |
+| Finnhub Free | frei, laut Anbieter 60 Anfragen/Min. | `FINNHUB_API_KEY` | allgemeine News + 5 Ticker alle 10 Min. |
+| Alpha Vantage NEWS_SENTIMENT | frei, 25 Anfragen/Tag | `ALPHAVANTAGE_API_KEY` | alle 2 Std. |
+
+**Abruf nur bei Bedarf:** Der Server fragt die Quellen erst ab, wenn jemand
+`/api/news` aufruft (Layer oder MCP), und dann nur die Quellen, deren Cache
+abgelaufen ist. Nach Fehlern pausiert eine Quelle 2, 4, 8 … bis 60 Minuten,
+nach einem Rate-Limit mindestens 15 Minuten. Gleiche Meldungen aus mehreren
+Quellen werden über die bereinigte URL und einen Titel-Fingerabdruck
+zusammengeführt (`weitereQuellen`).
+
+**Einheitliches Schema** jeder Meldung:
+
+```json
+{ "id": "3f28ceffe1221c80", "titel": "…", "anriss": "…", "quelle": "tagesschau",
+  "quellenTyp": "rss", "url": "https://…", "domain": "tagesschau.de",
+  "zeitpunkt": "2026-12-19T13:00:00.000Z", "sprache": "de",
+  "ort": { "lat": 50.11, "lon": 8.68, "name": "Frankfurt", "genauigkeit": "stadt" },
+  "themen": ["maerkte", "geldpolitik"], "assets": ["^GDAXI"],
+  "sentiment": { "wert": 0.8, "label": "positiv", "methode": "lexikon" } }
+```
+
+- **Ort:** GDELT GEO liefert Koordinaten. Sonst sucht Argus Länder, Städte
+  und Börsenplätze aus `data/news-gazetteer.json` im Titel (Stadt schlägt Land).
+- **Assets:** Firmennamen und Cashtags aus `data/news-assets.json`
+  (Ticker im Yahoo-Format, z. B. `SAP.DE`, `BTC-USD`), plus die Ticker, die
+  Finnhub/Alpha Vantage mitliefern.
+- **Sentiment:** einfaches de/en-Wortlexikon, −1 bis +1. Alpha-Vantage-Meldungen
+  bringen ihren eigenen Wert mit (`methode: "alphavantage"`).
+
+**Filter von `/api/news`:** `hours`, `since`, `topic`, `asset`, `q`, `lang`,
+`source`, `sentiment`, `bbox=west,süd,ost,nord`, `near=lat,lon` mit `radiusKm`,
+`geo=only`, `limit` (max. 1000). `/api/news/status` zeigt den Zustand je Quelle.
+
+**Lizenz:** Argus speichert nur Titel, einen kurzen Anriss (max. 300 Zeichen)
+und den Link zum Original, nie den Volltext. Das entspricht dem üblichen
+Gebrauch von RSS-Feeds für private Anzeige. Wer Argus öffentlich betreibt,
+sollte die Nutzungsbedingungen der einzelnen Portale prüfen. Reuters bietet
+seit 2020 keine öffentlichen RSS-Feeds mehr an.
+
+> **Grenzen:** Ort, Themen, Assets und Sentiment sind Heuristiken. Sie taugen
+> zum Filtern und für einen Überblick, nicht als alleinige Grundlage für
+> Anlageentscheidungen.
 
 ### ☁️ GOES-Infrarot-Wolken
 
